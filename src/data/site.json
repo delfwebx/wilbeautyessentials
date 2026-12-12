@@ -1,0 +1,32 @@
+{
+  "_note": "Editable store settings. Change values here, then run `npm run build`.",
+  "name": "WIL Beauty Essentials",
+  "tagline": "Quality in Every Glow.",
+  "baseUrl": "https://delfwebx.github.io/wilbeautyessentials/",
+  "currency": "AED",
+  "locale": "en-AE",
+  "deliveryFee": 10,
+  "freeDeliveryThreshold": 100,
+  "demoPromo": { "code": "GLOW10", "percent": 10 },
+  "announcement": "Free UAE delivery on orders over AED 100",
+  "trust": [
+    { "icon": "truck", "title": "UAE Delivery", "text": "Delivery across all seven emirates" },
+    { "icon": "shield", "title": "Authentic Products", "text": "Sourced from trusted suppliers" },
+    { "icon": "card", "title": "Secure Checkout", "text": "Payment provider to be connected" },
+    { "icon": "chat", "title": "Customer Care", "text": "We are here to help" }
+  ],
+  "contact": {
+    "email": "",
+    "whatsapp": "",
+    "hours": "Sunday to Thursday, 9am to 6pm (GST)"
+  },
+  "emirates": ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain", "Ras Al Khaimah", "Fujairah"],
+  "categories": [
+    { "slug": "skincare", "name": "Skincare", "blurb": "Cleansers, serums, creams and complete care sets for every routine.", "image": "skincare" },
+    { "slug": "makeup", "name": "Makeup", "blurb": "Lip colour, powders and lash essentials for everyday polish.", "image": "makeup" },
+    { "slug": "bath-body", "name": "Bath & Body", "blurb": "Washes, scrubs and body butters for a soft, cared-for feel.", "image": "bath-body" },
+    { "slug": "haircare", "name": "Haircare", "blurb": "Shampoos, masks and oils for healthy-looking hair.", "image": "haircare" },
+    { "slug": "fragrance", "name": "Fragrance", "blurb": "Perfumes and body mists, from soft florals to warm amber.", "image": "fragrance" },
+    { "slug": "beauty-tools", "name": "Beauty Tools", "blurb": "Brushes, rollers and the tools that finish every routine.", "image": "beauty-tools" }
+  ]
+}

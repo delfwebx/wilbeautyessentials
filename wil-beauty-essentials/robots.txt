@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://delfwebx.github.io/wilbeautyessentials/sitemap.xml

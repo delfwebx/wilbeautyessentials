@@ -1,0 +1,13 @@
+{
+  "name": "wil-beauty-essentials",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WIL Beauty Essentials storefront: static, subdirectory-safe e-commerce prototype.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "start": "npm run build && npm run serve"
+  },
+  "engines": { "node": ">=18" }
+}
