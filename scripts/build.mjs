@@ -732,5 +732,8 @@ const indexable = pages.filter(p => !['cart/', 'wishlist/', 'search/', 'checkout
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map(p => `  <url><loc>${site.baseUrl}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${site.baseUrl}sitemap.xml\n`);
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
+// Custom domain for GitHub Pages (taken from baseUrl)
+const host = new URL(site.baseUrl).hostname;
+if (!host.endsWith('github.io')) fs.writeFileSync(path.join(OUT, 'CNAME'), host + '\n');
 
 console.log(`Built ${pages.length} pages into ${path.relative(ROOT, OUT)}/`);

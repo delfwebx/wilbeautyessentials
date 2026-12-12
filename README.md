@@ -61,14 +61,14 @@ Every link and asset path is **relative**, so the `wil-beauty-essentials/` folde
 3. Go to **Actions > Deploy to GitHub Pages > Run workflow** (after this, every push to `main` deploys).
 4. The site appears at `https://delfwebx.github.io/wilbeautyessentials/`.
 
-### Option B: a delfstudio.com subdomain (like tools.delfstudio.com)
+### Option B: wilbe.delfstudio.com (the live address)
 
-`delfstudio.com` itself runs on Shopify, which can't serve a folder from GitHub at `delfstudio.com/wil-beauty-essentials/`. A subdomain works the same way your tools site does:
+`delfstudio.com` itself runs on Shopify, so the site lives on a subdomain instead, set up the same way as tools.delfstudio.com. The DNS for delfstudio.com is on the Namecheap hosting nameservers, so records are managed in **cPanel > Zone Editor**.
 
 1. Complete Option A.
-2. In **Settings > Pages > Custom domain**, enter e.g. `wil.delfstudio.com`. GitHub will add a CNAME setting.
-3. Where the DNS for delfstudio.com is managed, add a `CNAME` record: host `wil`, value `delfwebx.github.io`.
-4. Set `baseUrl` to `https://wil.delfstudio.com/` in `src/data/site.json` and push.
+2. In **Settings > Pages > Custom domain**, enter `wilbe.delfstudio.com` and save. Tick **Enforce HTTPS** once GitHub offers it.
+3. In cPanel > Zone Editor > delfstudio.com, add a `CNAME` record: name `wilbe`, value `delfwebx.github.io`.
+4. `baseUrl` in `src/data/site.json` is already `https://wilbe.delfstudio.com/`, and the build writes the matching `CNAME` file.
 
 ### Option C: any web host or cPanel
 
