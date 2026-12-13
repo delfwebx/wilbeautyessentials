@@ -2,7 +2,7 @@
   "_note": "Editable store settings. Change values here, then run `npm run build`.",
   "name": "WIL Beauty Essentials",
   "tagline": "Quality in Every Glow.",
-  "baseUrl": "https://wilbe.delfstudio.com/",
+  "baseUrl": "https://wil.delfstudio.com/",
   "currency": "AED",
   "locale": "en-AE",
   "deliveryFee": 10,
