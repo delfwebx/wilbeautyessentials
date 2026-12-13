@@ -1,0 +1,35 @@
+[
+  {
+    "id": "radiant-confident-you",
+    "eyebrow": "Beauty essentials for every routine",
+    "headline": "Radiant, Confident You",
+    "description": "Curated beauty essentials for healthier-looking skin, lasting care, and everyday confidence.",
+    "ctaLabel": "Shop the Collection",
+    "href": "shop/",
+    "image": { "srcset": [["hero/hero-01-solo-woman-640.webp", 640], ["hero/hero-01-solo-woman-1200.webp", 1200]], "width": 1200, "height": 1116, "kind": "cutout" },
+    "imageAlt": "Woman with naturally radiant skin, resting her cheek on her hand",
+    "background": "hero/bg-blush-gradient"
+  },
+  {
+    "id": "beauty-every-generation",
+    "eyebrow": "Beauty essentials for every routine",
+    "headline": "Beauty for Every Generation",
+    "description": "From teenage glow-ups to everyday professional care, find beauty essentials for every stage of life.",
+    "ctaLabel": "Explore by Age & Needs",
+    "href": "category/skincare/",
+    "image": { "srcset": [["hero/hero-02-two-women.webp", 666]], "width": 666, "height": 261, "kind": "photo" },
+    "imageAlt": "Two smiling women of different generations, cheek to cheek",
+    "background": "hero/bg-soft-bokeh"
+  },
+  {
+    "id": "glow-together",
+    "eyebrow": "Beauty essentials for every routine",
+    "headline": "Glow Looks Good Together",
+    "description": "Thoughtfully chosen beauty essentials for her and him, for healthy skin, fresh looks, and everyday confidence.",
+    "ctaLabel": "Shop for Both of You",
+    "href": "brands/ujooba/",
+    "image": { "srcset": [["hero/hero-03-couple.webp", 528]], "width": 528, "height": 290, "kind": "photo" },
+    "imageAlt": "A smiling couple leaning their heads together",
+    "background": "hero/bg-silk-blush"
+  }
+]

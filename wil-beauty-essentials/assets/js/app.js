@@ -375,6 +375,69 @@
     });
   }
 
+
+  // ---------- hero carousel ----------
+  var hero = $('[data-hero]');
+  if (hero) {
+    var slides = $$('[data-slide]', hero), dots = $$('[data-hero-dot]', hero), track = $('[data-hero-track]', hero);
+    var pauseBtn = $('[data-hero-pause]', hero);
+    var interval = parseInt(hero.getAttribute('data-interval'), 10) || 8000;
+    var cur = 0, timer = null, hovering = false, focused = false, userPaused = false;
+    var show = function (n, fromUser) {
+      n = (n + slides.length) % slides.length;
+      if (n === cur) return;
+      slides.forEach(function (sl, i) {
+        var on = i === n;
+        sl.classList.toggle('is-active', on);
+        if (on) { sl.removeAttribute('aria-hidden'); sl.removeAttribute('inert'); }
+        else { sl.setAttribute('aria-hidden', 'true'); sl.setAttribute('inert', ''); }
+        $$('a', sl).forEach(function (a) { if (on) a.removeAttribute('tabindex'); else a.setAttribute('tabindex', '-1'); });
+      });
+      dots.forEach(function (d, i) { if (i === n) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+      track.setAttribute('aria-live', fromUser ? 'polite' : 'off');
+      cur = n;
+    };
+    var stop = function () { clearTimeout(timer); timer = null; };
+    var start = function () {
+      stop();
+      if (userPaused || hovering || focused || document.hidden) return;
+      timer = setTimeout(function () { show(cur + 1, false); start(); }, interval);
+    };
+    $('[data-hero-prev]', hero).addEventListener('click', function () { show(cur - 1, true); start(); });
+    $('[data-hero-next]', hero).addEventListener('click', function () { show(cur + 1, true); start(); });
+    dots.forEach(function (d) { d.addEventListener('click', function () { show(+d.getAttribute('data-hero-dot'), true); start(); }); });
+    pauseBtn.addEventListener('click', function () {
+      userPaused = !userPaused;
+      pauseBtn.setAttribute('aria-pressed', userPaused);
+      pauseBtn.setAttribute('aria-label', userPaused ? 'Play slideshow' : 'Pause slideshow');
+      start();
+    });
+    hero.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hovering = true; stop(); } });
+    hero.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { hovering = false; start(); } });
+    hero.addEventListener('focusin', function (e) {
+      // pause for keyboard focus only, so a tap on the arrows doesn't stop the slideshow on phones
+      var kb = true; try { kb = e.target.matches(':focus-visible'); } catch (err) { /* older browsers */ }
+      if (kb) { focused = true; stop(); }
+    });
+    hero.addEventListener('focusout', function (e) { if (!hero.contains(e.relatedTarget)) { focused = false; start(); } });
+    document.addEventListener('visibilitychange', start);
+    hero.addEventListener('keydown', function (e) {
+      if (e.target.closest('.hero__controls') && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+        e.preventDefault(); show(cur + (e.key === 'ArrowRight' ? 1 : -1), true);
+      }
+    });
+    // touch swipe
+    var sx = null, sy = null;
+    track.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    track.addEventListener('touchend', function (e) {
+      if (sx === null) return;
+      var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) { show(cur + (dx < 0 ? 1 : -1), true); start(); }
+      sx = sy = null;
+    }, { passive: true });
+    start();
+  }
+
   // ---------- search page ----------
   var sg = $('[data-search-grid]');
   if (sg) {
