@@ -259,7 +259,7 @@ write('', layout({
       <div class="container hero__inner">
         <div class="hero__copy">
           <p class="eyebrow">${esc(sl.eyebrow)}</p>
-          <h2 class="display hero__title">${sl.headline.split('|').map(t => esc(t.trim())).join('<br>')}</h2>
+          <h2 class="display hero__title">${sl.headline.split('|').map(t => esc(t.trim())).join(' <br>')}</h2>
           <img class="hero__swoosh" src="${root}assets/img/hero/pink-swoosh.svg" alt="" width="900" height="220" aria-hidden="true">
           <p class="hero__text">${esc(sl.description)}</p>
           <div class="hero__ctas">
