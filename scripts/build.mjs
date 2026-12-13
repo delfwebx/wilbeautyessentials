@@ -13,6 +13,8 @@ const OUT = path.join(ROOT, process.env.OUT_DIR || 'wil-beauty-essentials');
 const site = JSON.parse(fs.readFileSync(path.join(SRC, 'data/site.json'), 'utf8'));
 const products = JSON.parse(fs.readFileSync(path.join(SRC, 'data/products.json'), 'utf8'));
 const heroSlides = JSON.parse(fs.readFileSync(path.join(SRC, 'data/hero-slides.json'), 'utf8'));
+// A "|" in a headline marks the preferred line break; labels use the plain text
+heroSlides.forEach(sl => { sl.label = sl.headline.replace(/\s*\|\s*/g, ' '); });
 
 // Load the shared card/icon helpers (same file the browser uses)
 vm.runInThisContext(fs.readFileSync(path.join(SRC, 'assets/js/card.js'), 'utf8'));
@@ -242,24 +244,27 @@ write('', layout({
   <h1 class="visually-hidden">${esc(site.name)}: ${esc(site.tagline)}</h1>
   <div class="hero__track" aria-live="off" data-hero-track>
     ${heroSlides.map((sl, i) => `
-    <div class="hero__slide hero__slide--${sl.image.kind}${i === 0 ? ' is-active' : ''}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${heroSlides.length}: ${esc(sl.headline)}" id="hero-slide-${i + 1}"${i === 0 ? '' : ' aria-hidden="true" inert'} data-slide>
-      <picture class="hero__bg" aria-hidden="true">
-        <source media="(max-width: 900px)" srcset="${root}assets/img/${sl.background}-960.webp">
-        <img src="${root}assets/img/${sl.background}-1920.webp" alt="" width="1920" height="900"${i === 0 ? ' fetchpriority="high"' : ''}>
-      </picture>
+    <div class="hero__slide${i === 0 ? ' is-active' : ''}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${heroSlides.length}: ${esc(sl.label)}" id="hero-slide-${i + 1}"${i === 0 ? '' : ' aria-hidden="true" inert'} style="background:${sl.background}" data-slide>
+      <div class="hero__media">
+        <img class="hero__scene" src="${root}assets/img/${sl.image.file}" width="${sl.image.width}" height="${sl.image.height}" alt="${esc(sl.imageAlt)}" style="object-position:${sl.image.position}"${i === 0 ? ' fetchpriority="high"' : ''} decoding="async">
+        ${(() => {
+          const fp = sl.feature && products.find(x => x.slug === sl.feature);
+          if (!fp) return '';
+          return `<a class="hero__feature" href="${root}product/${fp.slug}/"${i === 0 ? '' : ' tabindex="-1"'}>
+          <img src="${root}assets/img/${fp.images[0].file.replace('{w}', fp.images[0].widths[0])}" alt="" width="96" height="96" loading="lazy">
+          <span><small>Featured</small><b>${esc(fp.name)}</b><em>${money(fp.price)}</em></span>
+        </a>`;
+        })()}
+      </div>
       <div class="container hero__inner">
         <div class="hero__copy">
           <p class="eyebrow">${esc(sl.eyebrow)}</p>
-          <h2 class="display hero__title">${esc(sl.headline)}</h2>
+          <h2 class="display hero__title">${sl.headline.split('|').map(t => esc(t.trim())).join('<br>')}</h2>
           <img class="hero__swoosh" src="${root}assets/img/hero/pink-swoosh.svg" alt="" width="900" height="220" aria-hidden="true">
           <p class="hero__text">${esc(sl.description)}</p>
           <div class="hero__ctas">
             <a class="btn" href="${root}${sl.href}"${i === 0 ? '' : ' tabindex="-1"'}>${esc(sl.ctaLabel)} ${icon('arrow')}</a>
           </div>
-        </div>
-        <div class="hero__media">
-          <img class="hero__lily" src="${root}assets/img/brand/emblem-240.webp" alt="" width="240" height="123" aria-hidden="true">
-          <img class="hero__model" src="${root}assets/img/${sl.image.srcset[0][0]}" srcset="${sl.image.srcset.map(([f, w]) => `${root}assets/img/${f} ${w}w`).join(', ')}" sizes="(max-width: 900px) 90vw, 50vw" width="${sl.image.width}" height="${sl.image.height}" alt="${esc(sl.imageAlt)}"${i === 0 ? ' fetchpriority="high"' : ''} decoding="async">
         </div>
       </div>
     </div>`).join('')}
@@ -267,7 +272,7 @@ write('', layout({
   <div class="hero__controls">
     <button type="button" class="hero__arrow" data-hero-prev aria-label="Previous slide" aria-controls="${heroSlides.map((_, i) => 'hero-slide-' + (i + 1)).join(' ')}">${icon('chevronLeft')}</button>
     <div class="hero__dots" role="group" aria-label="Choose a slide">
-      ${heroSlides.map((sl, i) => `<button type="button" class="hero__dot" data-hero-dot="${i}" aria-label="Slide ${i + 1}: ${esc(sl.headline)}"${i === 0 ? ' aria-current="true"' : ''} aria-controls="hero-slide-${i + 1}"></button>`).join('')}
+      ${heroSlides.map((sl, i) => `<button type="button" class="hero__dot" data-hero-dot="${i}" aria-label="Slide ${i + 1}: ${esc(sl.label)}"${i === 0 ? ' aria-current="true"' : ''} aria-controls="hero-slide-${i + 1}"></button>`).join('')}
     </div>
     <button type="button" class="hero__arrow" data-hero-next aria-label="Next slide" aria-controls="${heroSlides.map((_, i) => 'hero-slide-' + (i + 1)).join(' ')}">${icon('chevronRight')}</button>
     <button type="button" class="hero__pause" data-hero-pause aria-label="Pause slideshow" aria-pressed="false">${icon('pause', 'i-pause')}${icon('play', 'i-play')}</button>

@@ -1,35 +1,52 @@
 [
   {
-    "id": "radiant-confident-you",
+    "id": "glow-feels-like-you",
     "eyebrow": "Beauty essentials for every routine",
-    "headline": "Radiant, Confident You",
-    "description": "Curated beauty essentials for healthier-looking skin, lasting care, and everyday confidence.",
-    "ctaLabel": "Shop the Collection",
+    "headline": "Glow That | Feels Like You",
+    "description": "Curated beauty essentials for every routine, every tone, and every kind of glow.",
+    "ctaLabel": "Shop the collection",
     "href": "shop/",
-    "image": { "srcset": [["hero/hero-01-solo-woman-640.webp", 640], ["hero/hero-01-solo-woman-1200.webp", 1200]], "width": 1200, "height": 1116, "kind": "cutout" },
-    "imageAlt": "Woman with naturally radiant skin, resting her cheek on her hand",
-    "background": "hero/bg-blush-gradient"
+    "image": {
+      "file": "hero/hero-scene-1.webp",
+      "width": 959,
+      "height": 485,
+      "position": "62% 40%"
+    },
+    "imageAlt": "Woman with glowing skin beside a WIL cream jar, serum, perfume and makeup brush",
+    "background": "linear-gradient(100deg, #fdeeed 0%, #fbe6e4 45%, #f7d9d7 100%)"
   },
   {
-    "id": "beauty-every-generation",
+    "id": "beauty-every-you",
     "eyebrow": "Beauty essentials for every routine",
-    "headline": "Beauty for Every Generation",
-    "description": "From teenage glow-ups to everyday professional care, find beauty essentials for every stage of life.",
-    "ctaLabel": "Explore by Age & Needs",
+    "headline": "Beauty, Made for | Every You",
+    "description": "Feel-good essentials for busy days, soft moments, and everything in between.",
+    "ctaLabel": "Explore Beauty Essentials",
     "href": "category/skincare/",
-    "image": { "srcset": [["hero/hero-02-two-women.webp", 666]], "width": 666, "height": 261, "kind": "photo" },
-    "imageAlt": "Two smiling women of different generations, cheek to cheek",
-    "background": "hero/bg-soft-bokeh"
+    "image": {
+      "file": "hero/hero-scene-2.webp",
+      "width": 975,
+      "height": 485,
+      "position": "55% 35%"
+    },
+    "imageAlt": "Two smiling women cheek to cheek, with a pink cream jar and serum",
+    "background": "linear-gradient(100deg, #fdeef0 0%, #fbe8e9 45%, #f6dcdd 100%)",
+    "feature": "ujooba-6-in-1-white-prestige-beauty-set"
   },
   {
     "id": "glow-together",
     "eyebrow": "Beauty essentials for every routine",
-    "headline": "Glow Looks Good Together",
-    "description": "Thoughtfully chosen beauty essentials for her and him, for healthy skin, fresh looks, and everyday confidence.",
-    "ctaLabel": "Shop for Both of You",
+    "headline": "Glow Looks | Good Together",
+    "description": "Thoughtfully chosen beauty essentials for every skin, every style, and every shared ritual.",
+    "ctaLabel": "Shop for both of you",
     "href": "brands/ujooba/",
-    "image": { "srcset": [["hero/hero-03-couple.webp", 528]], "width": 528, "height": 290, "kind": "photo" },
+    "image": {
+      "file": "hero/hero-scene-3.webp",
+      "width": 706,
+      "height": 432,
+      "position": "60% 35%"
+    },
     "imageAlt": "A smiling couple leaning their heads together",
-    "background": "hero/bg-silk-blush"
+    "background": "linear-gradient(100deg, #fdeeec 0%, #fbe5e2 45%, #f8dcd7 100%)",
+    "feature": "ujooba-extra-white-4-in-1-beauty-pack"
   }
 ]
