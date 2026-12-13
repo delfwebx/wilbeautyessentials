@@ -8,11 +8,11 @@
     "href": "shop/",
     "image": {
       "file": "hero/hero-scene-1.webp",
-      "width": 959,
-      "height": 485,
-      "position": "62% 40%"
+      "width": 1020,
+      "height": 407,
+      "position": "30% 40%"
     },
-    "imageAlt": "Woman with glowing skin beside a WIL cream jar, serum, perfume and makeup brush",
+    "imageAlt": "Smiling woman resting her arms on a table beside a WIL cream jar, serum, perfume and makeup brush",
     "background": "linear-gradient(100deg, #fdeeed 0%, #fbe6e4 45%, #f7d9d7 100%)"
   },
   {
@@ -41,9 +41,9 @@
     "href": "brands/ujooba/",
     "image": {
       "file": "hero/hero-scene-3.webp",
-      "width": 706,
-      "height": 432,
-      "position": "60% 35%"
+      "width": 1014,
+      "height": 407,
+      "position": "50% 35%"
     },
     "imageAlt": "A smiling couple leaning their heads together",
     "background": "linear-gradient(100deg, #fdeeec 0%, #fbe5e2 45%, #f8dcd7 100%)",
